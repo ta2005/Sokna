@@ -2,7 +2,7 @@
 #include <string>
 
 class data_base {
-    private :
+    protected :
 	std::string m_data_base_name;
 
 	sqlite3* m_db;
