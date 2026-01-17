@@ -22,3 +22,7 @@ void data_base::create_tables_if_needed(const char * req) {
         sqlite3_free(error_message);
     }
 }
+
+sqlite3* data_base::get_db() const{
+    return m_db;
+}

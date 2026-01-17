@@ -31,7 +31,7 @@ int main() {
     std::cout << "\n=== Adding users ===\n";
     for (const auto& e : emails) {
         std::cout << "Trying to add user with email: " << e << '\n';
-        usr_db.user_add("test_user",e ,auth_db.m_db);
+        usr_db.user_add("test_user",e ,auth_db.get_db());
     }
 
     std::cout << "\n=== Manual checks ===\n";
