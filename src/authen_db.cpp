@@ -7,7 +7,7 @@
 char authen_string_create[] = "CREATE TABLE if not EXISTS Authen( "
                               "id INTEGER PRIMARY KEY  AUTOINCREMENT,"
                               "uni_name TEXT, "
-                              "uni_extension TEXT"
+                              "uni_extension TEXT,"
                               "full_extension TEXT);";
 
 authen_db::authen_db()

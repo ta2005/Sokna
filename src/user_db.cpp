@@ -1,6 +1,7 @@
 #include "../include/user_db.h"
 #include <iostream>
 #include <algorithm>
+#include <regex>
 
 char user_string_create[] = "CREATE TABLE if not EXISTS User( "
                             "id INTEGER PRIMARY KEY  AUTOINCREMENT,"
@@ -9,12 +10,12 @@ char user_string_create[] = "CREATE TABLE if not EXISTS User( "
 user_db::user_db() : data_base("user.db", user_string_create) {}
 
 const char *validate_email(const std::string &email) {
-    //whiill probaly change this one to check with regex
-    auto at = std::find(email.begin(), email.end(), '@');
-    if (at!=email.end()){
-        return (at-email.begin())+email.c_str()+1;
+    const std::regex pattern( "(\\w+)(\\.|_)?(\\w*)@(\\w+)(\\.(\\w+))+");
+    if (!std::regex_match(email,pattern)){
+        return nullptr;
     }
-    return nullptr;
+    auto at = std::find(email.begin(), email.end(), '@');
+    return (at-email.begin())+email.c_str()+1;
 }
 
 bool check_user_in_auth(const std::string &email,sqlite3 *m_db) {
@@ -24,7 +25,7 @@ bool check_user_in_auth(const std::string &email,sqlite3 *m_db) {
       return false;
   }
   const char *check_text = "SELECT 1 FROM Authen "
-                           "WHERE full_extension = ? "
+                           "WHERE Authen.full_extension = ? "
                            "LIMIT 1;";
   sqlite3_stmt *stmt;
   if (sqlite3_prepare_v2(m_db, check_text, -1, &stmt, NULL) != SQLITE_OK) {
